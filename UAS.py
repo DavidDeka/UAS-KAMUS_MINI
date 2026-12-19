@@ -9,6 +9,7 @@ def bersihkan(teks):
 
 
 def validasi_kata(kata):
+    
     if kata == "":
         return "Input tidak boleh kosong."
 
