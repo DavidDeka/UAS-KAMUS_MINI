@@ -8,20 +8,6 @@ def bersihkan(teks):
     return teks
 
 
-def validasi_kata(kata):
-    
-    if kata == "":
-        return "Input tidak boleh kosong."
-
-    if PEMISAH in kata:
-        return "Tidak boleh menggunakan tanda |."
-
-    if not any(huruf.isalpha() for huruf in kata):
-        return "Kata harus mengandung huruf."
-
-    return None
-
-
 def muat_data(nama_file=NAMA_FILE):
     kamus = {}
 
@@ -40,8 +26,20 @@ def muat_data(nama_file=NAMA_FILE):
                 indo = bersihkan(bagian[0])
                 inggris = bersihkan(bagian[1])
 
-                if validasi_kata(indo) or validasi_kata(inggris):
+                if not indo or not inggris:
                     print("Baris", nomor, "tidak valid.")
+                    continue
+
+                if not any(huruf.isalpha() for huruf in indo):
+                    print("Baris", nomor, "tidak valid.")
+                    continue
+
+                if not any(huruf.isalpha() for huruf in inggris):
+                    print("Baris", nomor, "tidak valid.")
+                    continue
+
+                if indo in kamus:
+                    print("Baris", nomor, "kata Indonesia sudah ada.")
                     continue
 
                 kamus[indo] = inggris
@@ -108,37 +106,43 @@ def baca_input(pesan):
         return ""
 
 
+
 def menu_tambah(kamus):
-    indo = baca_input("Kata Indonesia : ")
-    inggris = baca_input("Kata Inggris   : ")
+    while True:
+        indo = baca_input("Kata Indonesia : ")
+        if indo == "":
+            print("Kata tidak boleh kosong!")
+            continue
+        if not any(huruf.isalpha() for huruf in indo):
+            print("Kata harus mengandung huruf.")
+            continue
+        if indo in kamus:
+            print("Sudah ada di kamus.")
+            print("Bahasa Inggrisnya:", kamus[indo])
+            pilihan = input("Tambah kata lagi? (y/n): ").lower()
+            if pilihan == "y":
+                continue
+            else: pilihan == "n"
+            return
+        break
 
-    pesan_indo = validasi_kata(indo)
-    pesan_inggris = validasi_kata(inggris)
-
-    if pesan_indo:
-        print(pesan_indo)
-        return
-
-    if pesan_inggris:
-        print(pesan_inggris)
-        return
+    while True:
+        inggris = baca_input("Kata Inggris   : ")
+        if inggris == "":
+            print("Kata tidak boleh kosong!")
+            continue
+        if not any(huruf.isalpha() for huruf in inggris):
+            print("Kata harus mengandung huruf.")
+        break
 
     if tambah_kata(kamus, indo, inggris):
         if simpan_data(kamus):
             print("Kata berhasil ditambahkan.")
-        else:
-            del kamus[indo]
-    else:
-        print("Kata sudah ada.")
-        print("Artinya :", kamus[indo])
+
 
 
 def menu_indo_ke_inggris(kamus):
     indo = baca_input("Masukkan kata Indonesia : ")
-
-    if not indo:
-        print("Input tidak boleh kosong.")
-        return
 
     hasil = cari_inggris(kamus, indo)
 
@@ -217,24 +221,18 @@ def main():
 
         if pilihan == "1":
             menu_tambah(kamus)
-
         elif pilihan == "2":
             menu_indo_ke_inggris(kamus)
-
         elif pilihan == "3":
             menu_inggris_ke_indo(kamus)
-
         elif pilihan == "4":
             menu_hapus(kamus)
-
         elif pilihan == "5":
             menu_daftar(kamus)
-
         elif pilihan == "6":
             simpan_data(kamus)
             print("Program selesai.")
             break
-
         else:
             print("Pilihan tidak tersedia.")
 
