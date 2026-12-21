@@ -1,4 +1,5 @@
 bunga|flower
+c:\users\user\appdata\local\programs\python\python311\python.exe "d:\tugas kuliah\semester sijjiiiiii\pak rofiqul\dasprog\uas\uas.py"|c:\users\user\appdata\local\programs\python\python311\python.exe "d:\tugas kuliah\semester sijjiiiiii\pak rofiqul\dasprog\uas\uas.py"
 menggunakan|used
 oke|oke
 pensil|pencil
